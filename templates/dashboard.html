@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkinAI Dashboard – Manage skin cancer predictions and patients">
+    <title>Dashboard – SkinAI Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="app-page">
+
+    <!-- Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-brand">
+            <i class="bi bi-shield-plus"></i>
+            <span>Skin<span class="accent">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link active" id="nav-dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="/predict" class="nav-link" id="nav-predict"><i class="bi bi-upload"></i> Analyze</a>
+            <a href="/patients" class="nav-link" id="nav-patients"><i class="bi bi-people"></i> Patients</a>
+            <a href="/logout" class="nav-link nav-logout" id="nav-logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for cat, msg in messages %}
+                <div class="alert alert-{{ cat }} animate-slide-down">
+                    <i class="bi {% if cat == 'success' %}bi-check-circle{% elif cat == 'danger' %}bi-exclamation-triangle{% else %}bi-info-circle{% endif %}"></i>
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Hero Section -->
+        <div class="dashboard-hero animate-fade-in">
+            <div class="hero-text">
+                <h1>Welcome back, <span class="accent">{{ user }}</span> 👋</h1>
+                <p>Use advanced AI to detect skin cancer from dermoscopy images with high accuracy.</p>
+            </div>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="card-grid animate-fade-in-up">
+            <a href="/predict" class="action-card card-analyze" id="card-analyze">
+                <div class="card-icon">
+                    <i class="bi bi-microscope"></i>
+                </div>
+                <h3>New Analysis</h3>
+                <p>Upload a skin image and get an instant AI-powered diagnosis.</p>
+                <span class="card-action">Start Analysis <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <a href="/patients" class="action-card card-patients" id="card-patients">
+                <div class="card-icon">
+                    <i class="bi bi-clipboard2-pulse"></i>
+                </div>
+                <h3>Patient Records</h3>
+                <p>View all past analysis results and patient history.</p>
+                <span class="card-action">View Records <i class="bi bi-arrow-right"></i></span>
+            </a>
+
+            <div class="action-card card-info" id="card-info">
+                <div class="card-icon">
+                    <i class="bi bi-cpu"></i>
+                </div>
+                <h3>Model Info</h3>
+                <p>VGG16 architecture trained on dermoscopy images. Binary classification: Benign vs Malignant.</p>
+                <span class="card-action card-action-muted">Deep Learning <i class="bi bi-stars"></i></span>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-bar animate-fade-in-up">
+            <div class="stat-item">
+                <i class="bi bi-lightning-charge"></i>
+                <span>Model: <strong>VGG16</strong></span>
+            </div>
+            <div class="stat-item">
+                <i class="bi bi-image"></i>
+                <span>Input: <strong>224×224 px</strong></span>
+            </div>
+            <div class="stat-item">
+                <i class="bi bi-diagram-2"></i>
+                <span>Classes: <strong>Benign / Malignant</strong></span>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

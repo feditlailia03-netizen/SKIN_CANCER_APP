@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patient analysis records">
+    <title>Patients – SkinAI Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="app-page">
+
+    <!-- Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-brand">
+            <i class="bi bi-shield-plus"></i>
+            <span>Skin<span class="accent">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link" id="nav-dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="/predict" class="nav-link" id="nav-predict"><i class="bi bi-upload"></i> Analyze</a>
+            <a href="/patients" class="nav-link active" id="nav-patients"><i class="bi bi-people"></i> Patients</a>
+            <a href="/logout" class="nav-link nav-logout" id="nav-logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header animate-fade-in">
+            <h1><i class="bi bi-clipboard2-pulse"></i> Patient Records</h1>
+            <p>History of all skin lesion analyses performed.</p>
+        </div>
+
+        {% if patients %}
+        <div class="table-wrapper animate-fade-in-up">
+            <table class="data-table" id="patients-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Patient</th>
+                        <th>Age</th>
+                        <th>Diagnosis</th>
+                        <th>Confidence</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in patients %}
+                    <tr>
+                        <td class="row-num">{{ loop.index }}</td>
+                        <td><i class="bi bi-person-circle"></i> {{ p.name }}</td>
+                        <td>{{ p.age }}</td>
+                        <td>
+                            <span class="table-badge {% if p.result == 'Malignant' %}badge-malignant{% else %}badge-benign{% endif %}">
+                                {{ p.result }}
+                            </span>
+                        </td>
+                        <td>{{ p.confidence }}%</td>
+                        <td>
+                            <img src="/{{ p.image_path }}" alt="Lesion image" class="table-thumb" loading="lazy">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state animate-fade-in-up">
+            <i class="bi bi-inbox"></i>
+            <h3>No Records Yet</h3>
+            <p>Start by running your first skin lesion analysis.</p>
+            <a href="/predict" class="btn btn-primary"><i class="bi bi-plus-circle"></i> New Analysis</a>
+        </div>
+        {% endif %}
+    </main>
+
+</body>
+</html>

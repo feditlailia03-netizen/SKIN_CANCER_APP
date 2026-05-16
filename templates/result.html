@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skin cancer prediction result">
+    <title>Result – SkinAI Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="app-page">
+
+    <!-- Navigation -->
+    <nav class="navbar glass-nav">
+        <div class="nav-brand">
+            <i class="bi bi-shield-plus"></i>
+            <span>Skin<span class="accent">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="/dashboard" class="nav-link" id="nav-dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+            <a href="/predict" class="nav-link" id="nav-predict"><i class="bi bi-upload"></i> Analyze</a>
+            <a href="/patients" class="nav-link" id="nav-patients"><i class="bi bi-people"></i> Patients</a>
+            <a href="/logout" class="nav-link nav-logout" id="nav-logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for cat, msg in messages %}
+                <div class="alert alert-{{ cat }} animate-slide-down">
+                    <i class="bi {% if cat == 'success' %}bi-check-circle{% elif cat == 'danger' %}bi-exclamation-triangle{% else %}bi-info-circle{% endif %}"></i>
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="page-header animate-fade-in">
+            <h1><i class="bi bi-clipboard2-check"></i> Analysis Result</h1>
+            <p>AI prediction for the uploaded skin lesion image.</p>
+        </div>
+
+        <div class="result-card animate-fade-in-up">
+            <!-- Image -->
+            <div class="result-image">
+                {% if image_path %}
+                    <img src="/{{ image_path }}" alt="Uploaded skin lesion" id="result-image">
+                {% else %}
+                    <div class="no-image"><i class="bi bi-image"></i><p>No image</p></div>
+                {% endif %}
+            </div>
+
+            <!-- Diagnosis -->
+            <div class="result-details">
+                <div class="diagnosis-badge {% if result == 'Malignant' %}badge-malignant{% else %}badge-benign{% endif %}" id="diagnosis-badge">
+                    <i class="bi {% if result == 'Malignant' %}bi-exclamation-octagon{% else %}bi-check-circle{% endif %}"></i>
+                    <span>{{ result }}</span>
+                </div>
+
+                <div class="confidence-section">
+                    <p class="confidence-label">Confidence Score</p>
+                    <div class="confidence-bar-wrapper">
+                        <div class="confidence-bar {% if result == 'Malignant' %}bar-malignant{% else %}bar-benign{% endif %}"
+                             id="confidence-bar"
+                             style="--target-width: {{ confidence }}%;">
+                        </div>
+                    </div>
+                    <p class="confidence-value" id="confidence-value">{{ confidence }}%</p>
+                </div>
+
+                <div class="result-note">
+                    {% if result == 'Malignant' %}
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <p><strong>Warning:</strong> The AI model suggests this lesion may be malignant. Please consult a dermatologist for a definitive diagnosis.</p>
+                    {% else %}
+                        <i class="bi bi-info-circle-fill"></i>
+                        <p>The AI model suggests this lesion appears benign. Regular monitoring is still recommended.</p>
+                    {% endif %}
+                </div>
+
+                <div class="result-actions">
+                    <a href="/predict" class="btn btn-primary" id="new-analysis-btn">
+                        <i class="bi bi-plus-circle"></i> New Analysis
+                    </a>
+                    <a href="/dashboard" class="btn btn-secondary" id="back-dashboard-btn">
+                        <i class="bi bi-grid"></i> Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Animate confidence bar on load
+        window.addEventListener('load', () => {
+            const bar = document.getElementById('confidence-bar');
+            if (bar) {
+                setTimeout(() => { bar.style.width = bar.style.getPropertyValue('--target-width'); }, 200);
+            }
+        });
+    </script>
+
+</body>
+</html>
