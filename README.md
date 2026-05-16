@@ -57,7 +57,7 @@ SKIN_CANCER_APP/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/SKIN_CANCER_APP.git
+   git clone https://github.com/feditlailia03-netizen/SKIN_CANCER_APP.git
    cd SKIN_CANCER_APP
    ```
 
