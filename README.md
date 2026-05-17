@@ -156,6 +156,13 @@ This application is for **educational and demonstration purposes only**. It is *
 
 ---
 
+## 👨‍💻 Author
+
+**Fedi Tlailia**
+- GitHub: [@feditlailia03-netizen](https://github.com/feditlailia03-netizen)
+
+---
+
 ## 📄 License
 
 This project is licensed under the MIT License.
